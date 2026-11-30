@@ -1,0 +1,20 @@
+<footer class="site-footer"><div class="wrap footer-grid"><div><a class="brand" href="{{ routes.root_url }}">{{ settings.brand_name | escape }}<span>.</span></a><p>{{ section.settings.description | escape }}</p></div><div><h2>Explore</h2><a href="{{ routes.all_products_collection_url }}">Shop all</a><a href="{{ routes.collections_url }}">Collections</a><a href="{{ routes.search_url }}">Search</a></div><div><h2>Good to know</h2>{% if section.settings.menu != blank %}{% for link in section.settings.menu.links %}<a href="{{ link.url }}">{{ link.title | escape }}</a>{% endfor %}{% endif %}{% for policy in shop.policies %}{% if policy != blank %}<a href="{{ policy.url }}">{{ policy.title | escape }}</a>{% endif %}{% endfor %}</div><div><h2>Your store</h2><a href="{{ routes.cart_url }}">Shopping bag</a>{% if shop.customer_accounts_enabled %}<a href="{{ routes.account_url }}">Your account</a>{% endif %}{% if shop.email != blank %}<a href="mailto:{{ shop.email | escape }}">Get in touch</a>{% endif %}</div></div><div class="wrap footer-bottom"><span>© {{ 'now' | date: '%Y' }} {{ settings.brand_name | escape }}. Created by Shiven Goomer.</span><div class="payment-icons">{% for type in shop.enabled_payment_types %}{{ type | payment_type_svg_tag }}{% endfor %}</div></div></footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "text",
+      "id": "description",
+      "label": "Description",
+      "default": "Thoughtfully chosen pieces for your everyday. A store by Shiven Goomer."
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Footer menu"
+    }
+  ]
+}
+{% endschema %}

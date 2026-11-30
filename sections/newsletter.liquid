@@ -1,0 +1,26 @@
+<section class="wrap section newsletter"><div><p class="eyebrow">LET’S STAY IN TOUCH</p><h2>{{ section.settings.heading | escape }}</h2><p class="muted">{{ section.settings.text | escape }}</p></div>{% assign newsletter_id = 'Newsletter-' | append: section.id %}{% form 'customer', id: newsletter_id %}<input type="hidden" name="contact[tags]" value="newsletter">{% if form.posted_successfully? %}<p role="status">Thanks for subscribing. You’re on the list.</p>{% else %}<label for="Email-{{ section.id }}" class="sr-only">Email address</label><div class="newsletter-fields"><input id="Email-{{ section.id }}" type="email" name="contact[email]" placeholder="Your email address" autocomplete="email" required><button class="button" type="submit">Subscribe</button></div>{{ form.errors | default_errors }}{% endif %}{% endform %}</section>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Good things, in your inbox."
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Description",
+      "default": "New arrivals and inspiration from Shiven Goomer."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Newsletter"
+    }
+  ]
+}
+{% endschema %}

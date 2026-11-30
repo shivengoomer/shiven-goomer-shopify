@@ -1,0 +1,26 @@
+{% if section.settings.announcement != blank %}<div class="announcement">{{ section.settings.announcement | escape }}</div>{% endif %}
+<header class="site-header"><div class="wrap header-main">
+ <a class="brand" href="{{ routes.root_url }}">{% if settings.logo != blank %}{{ settings.logo | image_url: width: 320 | image_tag: widths: '160, 320', alt: settings.brand_name }}{% else %}{{ settings.brand_name | escape }}<span>.</span>{% endif %}</a>
+ <form class="header-search" action="{{ routes.search_url }}" method="get" role="search"><label class="sr-only" for="HeaderSearch">Search products</label><input id="HeaderSearch" type="search" name="q" value="{{ search.terms | escape }}" placeholder="Find your next favorite…"><input type="hidden" name="type" value="product"><button aria-label="Search">{% render 'icon', name: 'search' %}</button></form>
+ <div class="header-actions">{% if shop.customer_accounts_enabled %}<a href="{{ routes.account_url }}" aria-label="Your account">{% render 'icon', name: 'user' %}</a>{% endif %}<a class="cart-link" href="{{ routes.cart_url }}" aria-label="Shopping bag, {{ cart.item_count }} items">{% render 'icon', name: 'bag' %}<span>{{ cart.item_count }}</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="MainNavigation" aria-label="Toggle menu">{% render 'icon', name: 'menu' %}</button></div>
+ </div><nav id="MainNavigation" class="main-nav wrap" aria-label="Main navigation">{% if section.settings.menu != blank %}{% for link in section.settings.menu.links %}<a href="{{ link.url }}" {% if link.current %}aria-current="page"{% endif %}>{{ link.title | escape }}</a>{% endfor %}{% else %}<a href="{{ routes.root_url }}">Home</a><a href="{{ routes.all_products_collection_url }}">Shop all</a><a href="{{ routes.collections_url }}">Collections</a>{% if pages.about != blank %}<a href="{{ pages.about.url }}">About</a>{% endif %}{% if pages.contact != blank %}<a href="{{ pages.contact.url }}">Contact</a>{% endif %}{% endif %}</nav></header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "text",
+      "id": "announcement",
+      "label": "Announcement",
+      "default": "Everyday essentials. A fresh perspective. Curated by Shiven Goomer."
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Main menu",
+      "default": "main-menu"
+    }
+  ]
+}
+{% endschema %}

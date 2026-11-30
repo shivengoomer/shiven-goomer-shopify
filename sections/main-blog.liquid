@@ -1,0 +1,8 @@
+<section class="wrap section"><div class="page-heading"><p class="eyebrow">THE JOURNAL</p><h1>{{ blog.title | escape }}</h1></div>{% paginate blog.articles by 9 %}<div class="collection-grid">{% for article in blog.articles %}<article class="blog-card">{% if article.image %}<a href="{{ article.url }}">{{ article.image | image_url: width: 900 | image_tag: loading: 'lazy' }}</a>{% endif %}<p class="eyebrow">{{ article.published_at | date: '%B %d, %Y' }}</p><h2><a href="{{ article.url }}">{{ article.title | escape }}</a></h2><div class="rte">{{ article.excerpt_or_content | strip_html | truncatewords: 30 }}</div></article>{% else %}<p>New stories are on their way.</p>{% endfor %}</div>{% render 'pagination', paginate: paginate %}{% endpaginate %}</section>
+
+{% schema %}
+{
+  "name": "Blog",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,8 @@
+<section class="wrap section"><div class="page-heading"><p class="eyebrow">FIND YOUR EVERYDAY</p><h1>All collections</h1></div>{% paginate collections by 24 %}<div class="collection-grid">{% for collection in collections %}<a class="collection-card" href="{{ collection.url }}">{% if collection.featured_image %}{{ collection.featured_image | image_url: width: 800 | image_tag: loading: 'lazy' }}{% else %}{{ 'collection-1' | placeholder_svg_tag: 'placeholder' }}{% endif %}<div><h2>{{ collection.title | escape }}</h2><span>{{ collection.products_count }} pieces</span></div></a>{% else %}<p>No collections yet. Add them in your Shopify admin.</p>{% endfor %}</div>{% render 'pagination', paginate: paginate %}{% endpaginate %}</section>
+
+{% schema %}
+{
+  "name": "All collections",
+  "settings": []
+}
+{% endschema %}

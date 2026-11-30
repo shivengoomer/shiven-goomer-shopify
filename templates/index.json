@@ -1,0 +1,51 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero"
+    },
+    "collections": {
+      "type": "collection-list",
+      "blocks": {
+        "one": {
+          "type": "collection",
+          "settings": {
+            "title": "Everyday essentials"
+          }
+        },
+        "two": {
+          "type": "collection",
+          "settings": {
+            "title": "The weekend edit"
+          }
+        },
+        "three": {
+          "type": "collection",
+          "settings": {
+            "title": "Little details"
+          }
+        }
+      },
+      "block_order": [
+        "one",
+        "two",
+        "three"
+      ]
+    },
+    "featured": {
+      "type": "featured-collection"
+    },
+    "story": {
+      "type": "rich-text"
+    },
+    "newsletter": {
+      "type": "newsletter"
+    }
+  },
+  "order": [
+    "hero",
+    "collections",
+    "featured",
+    "story",
+    "newsletter"
+  ]
+}

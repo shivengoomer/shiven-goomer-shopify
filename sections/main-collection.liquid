@@ -1,0 +1,8 @@
+<section class="wrap section"><div class="page-heading"><p class="eyebrow">THE COLLECTION</p><h1>{{ collection.title | escape }}</h1><div class="rte">{{ collection.description }}</div></div>{% paginate collection.products by 24 %}<div class="toolbar"><p>{{ collection.products_count }} products</p><form method="get"><label for="SortBy">Sort by</label><select id="SortBy" name="sort_by">{% assign current_sort = collection.sort_by | default: collection.default_sort_by %}{% for option in collection.sort_options %}<option value="{{ option.value | escape }}" {% if option.value == current_sort %}selected{% endif %}>{{ option.name | escape }}</option>{% endfor %}</select><button class="button secondary" type="submit">Apply</button></form></div><div class="product-grid">{% for product in collection.products %}{% render 'product-card', card_product: product %}{% else %}<p class="empty-state">This collection is getting ready. Come back soon.</p>{% endfor %}</div>{% render 'pagination', paginate: paginate %}{% endpaginate %}</section>
+
+{% schema %}
+{
+  "name": "Collection",
+  "settings": []
+}
+{% endschema %}
