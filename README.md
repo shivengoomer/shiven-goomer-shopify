@@ -20,10 +20,6 @@ Set the store name, logo, and colors in the theme editor. Defaults use **Shiven 
 
 Shopify supplies catalog data, customer records, form processing, cart, and checkout. These Liquid files require Shopify to render; they are not a standalone HTML application. No API keys, dependencies, build output, or WordPress/React code are included.
 
-## Source assets
-
-Three supplied banner images are retained from the original `codewithsadee/anon-ecommerce-website` project. Its original README described the project as free to use with no license file. The old static site, popups, simulated purchase notifications, social links, demo screenshots, and unused assets have been removed; the original Git history is preserved. Theme code and storefront branding were rebuilt for Shiven Goomer.
-
 ## Validation
 
 No Shopify store connection, deployment, hosting, or browser test was performed. Theme code has not been validated against a live Shopify store.
